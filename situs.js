@@ -1,10 +1,11 @@
 // Isi RILIS dengan "pemilik/repo" yang publik di GitHub dan punya Releases. Tautan dan
 // jumlah download-nya dibaca dari sana: GitHub yang menghitung tiap kali filenya diambil.
-// Nama filenya harus memuat "mac" atau "windows", misalnya Jes-Gujes-Windows.zip.
+// Nama filenya harus tetap sama di tiap versi, karena tombolnya langsung ke file itu.
 const RILIS = "sultanjulyan/JesGujes-Download";
 // Pilihan lain: tautan langsung ke hosting lain. Jumlah download-nya tidak bisa ditampilkan.
 // Selama RILIS dan UNDUH kosong, halaman menulis bahwa download-nya belum dibuka.
 const UNDUH = { mac: "", windows: "" };
+const BERKAS = { mac: "Jes-Gujes-Mac.zip", windows: "Jes-Gujes-Windows.zip" };
 
 {
 const $ = id => document.getElementById(id);
@@ -531,7 +532,7 @@ lukis(() => { $("daftar-skenario").innerHTML = SKENARIO.map(([n, c, tuju, b, s])
 
 // --- Unduhan: tautan dan jumlahnya -----------------------------------------
 const tautan = { ...UNDUH }, jumlah = { mac: 0, windows: 0 };
-if (RILIS) for (const k in tautan) tautan[k] ||= `https://github.com/${RILIS}/releases/latest`;
+if (RILIS) for (const k in tautan) tautan[k] ||= `https://github.com/${RILIS}/releases/latest/download/${BERKAS[k]}`;
 function gambarUnduh() {
   const ada = Object.values(tautan).some(Boolean), total = jumlah.mac + jumlah.windows;
   $("unduh-status").textContent = t(ada ? "Pilih yang sesuai sama komputermu." : "Gamenya sudah jadi, tapi link download-nya belum dibuka. Nanti tombolnya muncul di sini.");
@@ -558,21 +559,33 @@ function gambarUnduh() {
   }
 }
 lukis(gambarUnduh);
-if (RILIS) fetch(`https://api.github.com/repos/${RILIS}/releases?per_page=100`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(rilis => {
-    const baru = {};
-    // Rilis terbaru ada di depan. Jumlahnya dari semua versi, tautannya dari versi terbaru.
-    for (const { prerelease, assets } of rilis) for (const f of assets) {
-      const k = /mac|\.dmg$/i.test(f.name) ? "mac" : /win/i.test(f.name) ? "windows" : "";
-      if (!k) continue;
-      jumlah[k] += f.download_count;
-      if (!prerelease && !UNDUH[k] && f.browser_download_url.startsWith("https://github.com/")) baru[k] ??= f.browser_download_url;
-    }
-    Object.assign(tautan, baru);
-    gambarUnduh();
-  })
-  .catch(() => {}); // Tanpa jumlah pun tombolnya tetap membuka halaman rilis.
+// GitHub membatasi 60 permintaan per jam untuk satu alamat internet, dan satu alamat bisa
+// dipakai banyak orang. Jadi jumlahnya disimpan 10 menit di browser, dan tombolnya tidak
+// bergantung padanya. Kalau ditolak, jumlah terakhir yang tersimpan tetap dipakai.
+function simpananJumlah() {
+  try { return JSON.parse(localStorage.getItem("unduhan")); } catch { return null; }
+}
+function pakaiJumlah(baru) {
+  for (const k in jumlah) jumlah[k] = Number(baru[k]) || 0;
+  gambarUnduh();
+}
+if (RILIS) {
+  const lama = simpananJumlah();
+  if (lama) pakaiJumlah(lama);
+  if (!lama || Date.now() - lama.saat > 600000) fetch(`https://api.github.com/repos/${RILIS}/releases?per_page=100`)
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rilis => {
+      // Jumlah dari semua versi.
+      const baru = { mac: 0, windows: 0, saat: Date.now() };
+      for (const { assets } of rilis) for (const f of assets) {
+        const k = /mac|\.dmg$/i.test(f.name) ? "mac" : /win/i.test(f.name) ? "windows" : "";
+        if (k) baru[k] += f.download_count;
+      }
+      pakaiJumlah(baru);
+      try { localStorage.setItem("unduhan", JSON.stringify(baru)); } catch {}
+    })
+    .catch(() => {});
+}
 
 // --- Kredit ------------------------------------------------------------------
 lukis(() => $("kredit").replaceChildren(...KREDIT.map(([judul, url, oleh, lisensi, lisensiUrl]) => {
