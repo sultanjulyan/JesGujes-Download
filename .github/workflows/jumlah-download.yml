@@ -1,0 +1,42 @@
+# Mencatat jumlah download ke unduhan.json di halaman web, tiap jam.
+# Halaman web membaca file itu, karena API GitHub membatasi 60 permintaan per jam
+# untuk satu alamat internet. Salinan aslinya di repo game: rilis/jumlah-download.yml.
+name: Jumlah download
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: jumlah-download
+
+jobs:
+  catat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+      - name: Hitung dan simpan
+        run: |
+          set -euo pipefail
+          # Dijumlah dari semua versi.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].assets[]' > "$RUNNER_TEMP/berkas.json"
+          jq -s -c 'def n(p): map(select(.name | test(p; "i")) | .download_count) | add // 0;
+            {mac: n("mac"), windows: n("windows")}' "$RUNNER_TEMP/berkas.json" > unduhan.json
+          cat unduhan.json
+          git add unduhan.json
+          if git diff --cached --quiet; then echo "Tidak berubah."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Jumlah download"
+          git push -q
+          # Push dari tugas otomatis tidak membangun ulang halamannya, jadi diminta sendiri.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
