@@ -471,18 +471,23 @@ lukis(gambarPulau);
 const GALERI = [
   ["candi", "Candi di kaki gunung berapi, salah satu tempat wisata di map", 1],
   ["kereta-senja", "Dua kereta jalan bareng waktu sore"],
+  ["terowongan", "CC 206 keluar dari terowongan, narik kereta penumpang"],
   ["a380", "Airbus A380 di apron, kereta batu bara lewat di belakangnya"],
   ["jembatan", "Jembatan rel di atas sungai"],
+  ["jembatan-hujan", "Jalur layang yang melengkung, pas lagi hujan", 1],
+  ["stasiun-sore", "Kereta di stasiun waktu sore, gunung berapinya lagi berasap"],
   ["pinisi", "Pinisi, kapal penumpang paling murah"],
   ["sawah", "Sawah terasering, berasnya bisa diangkut ke kota"],
   ["kilang", "Kilang minyak waktu sore"],
   ["kota", "Kereta malam di dekat Jakarta", 1],
+  ["hujan-malam", "Hujan malam-malam di stasiun dekat candi"],
   ["layar", "Tampilan waktu main, lengkap dengan toolbar dan info kota"],
   ["b737", "Boeing 737 di depan terminal"],
   ["kapal", "Kapal barang baru keluar dari pelabuhan"],
   ["pltu", "PLTU, tujuan semua batu bara"],
   ["sawah-senja", "Kereta ekonomi lewat pinggir sawah", 1],
   ["stasiun", "Stasiun kota malam-malam"],
+  ["kereta-malam", "Kereta lewat sawah terasering waktu mulai gelap"],
   ["desa", "Desa wisata di tengah sawah"],
   ["batubara", "Kereta batu bara ditarik CC 206"],
   ["sumur", "Ladang minyak"],
@@ -559,7 +564,7 @@ function gambarUnduh() {
   }
 }
 lukis(gambarUnduh);
-// unduhan.json ditulis tiap jam oleh tugas otomatis di repo RILIS (rilis/jumlah-download.yml),
+// unduhan.json ditulis tiap 10 menit oleh tugas otomatis di repo RILIS (rilis/jumlah-download.yml),
 // jadi hanya ada di halaman yang online. API GitHub tidak dipanggil dari sini karena dibatasi
 // 60 permintaan per jam untuk satu alamat internet, dan satu alamat bisa dipakai banyak orang.
 if (RILIS) fetch("unduhan.json")

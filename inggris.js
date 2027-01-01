@@ -191,6 +191,11 @@ const INGGRIS = {
   "Map dilihat dari atas": "The map from above",
   "Halte bus di kota kecil": "Bus stops in a small town",
   "Jalan kampung, lengkap dengan motor dan pejalan kaki": "A neighbourhood street with motorbikes and people walking",
+  "CC 206 keluar dari terowongan, narik kereta penumpang": "A CC 206 coming out of a tunnel with a passenger train",
+  "Jalur layang yang melengkung, pas lagi hujan": "A curved elevated line in the rain",
+  "Kereta di stasiun waktu sore, gunung berapinya lagi berasap": "A train at the station at dusk, with the volcano smoking",
+  "Hujan malam-malam di stasiun dekat candi": "A rainy night at the station near the temple",
+  "Kereta lewat sawah terasering waktu mulai gelap": "A train passing terraced rice fields at nightfall",
 
   // Skenario
   "Main santai atau kejar medali": "Play it slow or chase medals",
