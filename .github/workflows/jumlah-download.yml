@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency: jumlah-download
 
@@ -38,5 +37,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Jumlah download"
           git push -q
-          # Push dari tugas otomatis tidak membangun ulang halamannya, jadi diminta sendiri.
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
