@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jes Gujes: Tracks &amp; Tides</title>
+<meta name="claude:search" content="Halaman resmi game Jes Gujes: Tracks &amp; Tides, game simulasi transportasi 3D berlatar Indonesia. Pengunjung bisa nonton klip gameplay, lihat screenshot, merakit kereta, mengganti siang jadi malam, serta cek kendaraan, map, dan spek PC. Warnanya cerah dengan gambar asli dari game. Tersedia dalam bahasa Indonesia dan Inggris. Landing page, game tycoon kereta api, transport tycoon game.">
+<meta name="description" content="Game simulasi transportasi 3D buat PC dan Mac. Bikin jalur kereta, jalan, bandara, dan pelabuhan di pulau-pulau Indonesia.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Jes Gujes: Tracks &amp; Tides">
+<meta property="og:description" content="Game simulasi transportasi 3D dengan setting Indonesia, buat PC dan Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sultanjulyan.github.io/JesGujes-Download/">
+<meta property="og:image" content="https://sultanjulyan.github.io/JesGujes-Download/img/bagikan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sultanjulyan.github.io/JesGujes-Download/">
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;1,800&amp;display=swap">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+
+<a class="lompat" href="#gameplay">Langsung ke gameplay</a>
+
+<header class="atas">
+  <a class="merek" href="#awal" aria-label="Jes Gujes, ke awal halaman"><img src="img/logo.svg" alt="Jes Gujes: Tracks &amp; Tides" width="207" height="50"></a>
+  <nav aria-label="Bagian halaman">
+    <a href="#gameplay">Gameplay</a>
+    <a href="#armada">Kendaraan</a>
+    <a href="#screenshot">Screenshot</a>
+    <a href="#spek">Spek PC</a>
+  </nav>
+  <div class="bahasa" id="bahasa" role="group" aria-label="Bahasa / Language"><button type="button" data-b="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-b="en" lang="en" aria-label="English">EN</button></div>
+  <a class="tombol kecil" href="#unduh" data-ajak>Download</a>
+</header>
+
+<main>
+
+<section id="awal" class="awal">
+  <div class="slide" id="slide" tabindex="0" role="group" aria-label="Gambar dari game, bisa digeser">
+    <picture>
+      <source media="(max-width: 700px)" srcset="img/pembuka-kecil.webp">
+      <img src="img/pembuka.webp" alt="Lokomotif CC 206 menarik kereta penumpang di pinggir sawah, ada pesawat lewat di atasnya" width="1920" height="1080" fetchpriority="high" style="object-position: 30% 20%">
+    </picture>
+  </div>
+  <div class="panel">
+    <div class="titik" id="titik" role="group" aria-label="Pilih gambar"></div>
+    <button class="tombol putih" id="horn-awal" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9H7.5L13 4.5V19.5L7.5 15H3.5Z" fill="currentColor"/><path d="M16 9C17.6 10.8 17.6 13.2 16 15M18.6 6.4C21.6 9.8 21.6 14.2 18.6 17.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Bunyikan horn CC 206</span></button>
+  </div>
+  <div class="papan">
+    <img class="logo" src="img/logo.svg" alt="" width="620" height="150">
+    <div class="isi">
+      <h1>Game simulasi transportasi dengan setting Indonesia</h1>
+      <div>
+        <p>Di Jes Gujes kamu bikin jalur kereta, jalan raya, bandara, dan pelabuhan, terus angkut penumpang dan barang ke mana-mana. Semakin bagus layanannya, kotanya ikut makin besar. Gamenya full 3D, buat PC dan Mac.</p>
+        <p class="aksi"><a class="tombol kuning" href="#gameplay">Lihat gameplay</a><a class="tombol garis" href="#unduh" data-ajak>Download</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gameplay" class="pita langit">
+  <div class="isi">
+    <div class="judul">
+      <h2><span class="utuh">Gameplay-nya</span> kayak gini</h2>
+      <p>Semua klip ini direkam langsung dari dalam game.</p>
+    </div>
+    <div class="bioskop">
+      <video id="klip" class="stiker" muted loop playsinline controls preload="none" poster="video/rel.webp" width="1280" height="720" aria-label="Klip gameplay"></video>
+      <div class="klip" id="pilih-klip" role="group" aria-label="Pilih klip"></div>
+    </div>
+  </div>
+</section>
+
+<section id="depo" class="pita kuning-penuh">
+  <div class="isi">
+    <div class="judul">
+      <h2>Coba rakit kereta sendiri</h2>
+      <p>Pilih lokomotifnya, terus tambah gerbong sampai 13. Boleh dicampur, tapi <span class="utuh">top speed-nya</span> ikut gerbong yang paling lambat. Di game, kereta rakitanmu langsung jalan di map 3D.</p>
+    </div>
+    <div class="loko" id="loko" role="group" aria-label="Lokomotif"></div>
+    <div class="rel stiker" id="rel" tabindex="0" aria-label="Rangkaian kereta, bisa di-scroll ke samping"><div class="rangkaian" id="rangkaian"></div></div>
+    <div class="gerbong" id="gerbong" role="group" aria-label="Tambah gerbong"></div>
+    <div class="hasil">
+      <dl id="angka"></dl>
+      <div class="pesan">
+        <p id="depo-pesan" aria-live="polite"></p>
+        <p class="aksi"><button type="button" class="tombol merah" id="berangkat">Berangkatkan</button><button type="button" class="tombol putih" id="kosongkan">Copot semua gerbong</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="waktu" class="waktu">
+  <div class="langit-foto" id="langit-foto">
+    <img data-s="siang" src="img/jakarta-siang.webp" srcset="img/jakarta-siang-kecil.webp 960w, img/jakarta-siang.webp 1920w" sizes="100vw" alt="Jakarta di dalam game: gedung tinggi, Monas, sawah, dan rel yang membelok" width="1920" height="1058" loading="lazy">
+    <img data-s="senja" src="img/jakarta-senja.webp" srcset="img/jakarta-senja-kecil.webp 960w, img/jakarta-senja.webp 1920w" sizes="100vw" alt="" width="1920" height="1058" loading="lazy">
+    <img data-s="malam" src="img/jakarta-malam.webp" srcset="img/jakarta-malam-kecil.webp 960w, img/jakarta-malam.webp 1920w" sizes="100vw" alt="" width="1920" height="1058" loading="lazy">
+    <img data-s="hujan" src="img/jakarta-hujan.webp" srcset="img/jakarta-hujan-kecil.webp 960w, img/jakarta-hujan.webp 1920w" sizes="100vw" alt="" width="1920" height="1058" loading="lazy">
+  </div>
+  <div class="kendali stiker">
+    <h2>Siang, sore, atau malam</h2>
+    <p>Geser slider-nya buat ganti waktu. Kalau sudah gelap, lampu gedung dan kendaraan nyala. Hujan paling sering turun dari November sampai Maret.</p>
+    <label for="jam"><span>Waktu:</span> <b id="jam-teks"></b></label>
+    <input type="range" id="jam" min="0" max="200" value="0">
+    <div class="skala" aria-hidden="true"><span>Siang</span><span>Sore</span><span>Malam</span></div>
+    <button type="button" class="tombol biru kecil" id="hujan" aria-pressed="false"></button>
+  </div>
+</section>
+
+<section id="armada" class="pita putih-penuh">
+  <div class="isi">
+    <div class="judul">
+      <h2>Ada 33 kendaraan, dari angkot sampai A380</h2>
+      <p>Gambarnya diambil dari model 3D yang dipakai di game. Klik salah satu buat lihat stat-nya.</p>
+    </div>
+    <div class="tab" id="tab" role="tablist" aria-label="Jenis angkutan"></div>
+    <div class="garasi" id="garasi" role="tabpanel">
+      <div class="panggung">
+        <img id="foto" src="img/armada/cc206.webp" alt="" width="960" height="396">
+        <div class="tentang">
+          <h3 id="nama"></h3>
+          <p id="guna"></p>
+          <dl class="batang" id="batang"></dl>
+        </div>
+      </div>
+      <div class="daftar" id="daftar"></div>
+    </div>
+  </div>
+</section>
+
+<section id="muatan" class="pita toska">
+  <div class="isi">
+    <div class="judul">
+      <h2>Angkut apa, dibawa ke mana?</h2>
+      <p>Bayarannya tergantung jumlah muatan, jarak, dan seberapa cepat sampai. Kota yang sering kamu layani bakal nambah rumah dan gedung.</p>
+    </div>
+    <div class="rantai" id="rantai"></div>
+    <p class="sela">Bisa juga oper muatan. Misalnya kayu dibawa truk dulu ke halte dekat stasiun, terus lanjut naik kereta.</p>
+  </div>
+</section>
+
+<section id="pulau" class="pita langit">
+  <div class="isi peta">
+    <div class="judul">
+      <h2>Map-nya beda tiap mulai game baru</h2>
+      <p>Pulaunya dibuat dari seed, dan ada 999.999 seed yang bisa dicoba. Kalau seed dan ukurannya sama, pulaunya juga sama, jadi bisa kamu share ke teman. Di peta ini titik putih itu kota, titik kuning itu industri.</p>
+      <div class="ukuran" id="ukuran" role="group" aria-label="Ukuran map"></div>
+      <dl class="fakta" id="fakta"></dl>
+      <p class="kota-kota" id="kota-kota"></p>
+      <button type="button" class="tombol biru" id="acak">Lihat seed lain</button>
+    </div>
+    <figure>
+      <div class="bingkai"><img id="peta-gambar" class="stiker" src="img/pulau/raksasa-1037.webp" alt="" width="360" height="360"></div>
+      <figcaption id="peta-teks"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="screenshot" class="pita gelap">
+  <div class="isi">
+    <div class="judul">
+      <h2>Screenshot</h2>
+      <p>Klik gambarnya buat lihat yang besar.</p>
+    </div>
+    <div class="galeri" id="galeri"></div>
+  </div>
+</section>
+
+<section id="skenario" class="pita biru-tua">
+  <div class="isi">
+    <div class="judul">
+      <h2>Main santai atau kejar medali</h2>
+      <p>Di mode bebas kamu main sesukanya, sambil ngerjain misi dan kontrak yang ada hadiahnya. Kalau mau yang lebih menantang, ada 6 skenario dengan target dan batas waktu. Makin cepat selesai, makin bagus medalinya.</p>
+    </div>
+    <ol class="skenario" id="daftar-skenario"></ol>
+    <p class="sela">Difficulty-nya ada tiga: Santai, Normal, dan Sulit. Tiap tahun juga ada musim mudik. Penumpang naik 80% selama 45 hari, jadi siapin gerbong tambahan.</p>
+  </div>
+</section>
+
+<section id="spek" class="pita putih-penuh">
+  <div class="isi">
+    <div class="judul">
+      <h2>Spek PC yang dibutuhkan</h2>
+    </div>
+    <table class="spek">
+      <thead><tr><td></td><th scope="col">Minimum</th><th scope="col">Rekomendasi</th></tr></thead>
+      <tbody id="tabel-spek"></tbody>
+    </table>
+    <p class="sela">Spek ini masih perkiraan, dari kebutuhan engine Godot 4.8 ditambah hasil tes di MacBook Air M2 RAM 16 GB. Di PC Windows gamenya belum pernah dites.</p>
+  </div>
+</section>
+
+<section id="unduh" class="pita merah-penuh">
+  <div class="isi">
+    <div class="judul">
+      <h2>Download</h2>
+      <p id="unduh-status"></p>
+      <p class="total" id="unduh-total" hidden></p>
+    </div>
+    <div class="paket">
+      <article class="stiker">
+        <h3>Mac</h3>
+        <p>Bisa buat Apple Silicon dan Intel. File zip, 242 MB.</p>
+        <div data-unduh="mac"></div>
+        <details><summary>Kalau nggak bisa dibuka</summary><p>macOS bakal ngeblok dulu karena aplikasinya belum di-sign. Buka System Settings, masuk ke Privacy &amp; Security, terus klik Open Anyway.</p></details>
+      </article>
+      <article class="stiker">
+        <h3>Windows</h3>
+        <p>Windows 64-bit. File zip, 221 MB. Extract dulu semuanya: file <b>.exe</b> dan <b>.pck</b> harus ada di folder yang sama.</p>
+        <div data-unduh="windows"></div>
+        <details><summary>Kalau muncul warning SmartScreen</summary><p>Itu karena aplikasinya belum di-sign. Klik More info, terus Run anyway. Versi Windows belum pernah dites, jadi mungkin masih ada bug.</p></details>
+      </article>
+    </div>
+    <div class="tanya">
+      <h3>FAQ</h3>
+      <details><summary>Ada lawan atau perusahaan saingan?</summary><p>Nggak ada. Kamu main sendiri di pulaumu, jadi bisa bangun pelan-pelan.</p></details>
+      <details><summary>PC-ku agak tua, bisa nggak?</summary><p>Kemungkinan bisa. Pakai preset grafis Rendah, beban GPU-nya sekitar separuh dari Tinggi. Kalau masih berat, ada mode OpenGL di Pengaturan. Mulai dari map Kecil atau Sedang dulu.</p></details>
+      <details><summary>Bisa naik keretanya?</summary><p>Bisa. Pilih kendaraannya, terus tekan F buat masuk kabin. Bus, truk, pesawat, dan kapal juga bisa.</p></details>
+      <details><summary>Ada bahasa Inggrisnya?</summary><p>Ada. Bahasanya bisa diganti di Pengaturan.</p></details>
+      <details><summary>Ada autosave?</summary><p>Ada, tiap 2 menit dan waktu gamenya ditutup.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<dialog id="besar" aria-label="Screenshot ukuran besar">
+  <img id="besar-gambar" src="data:," alt="">
+  <div><p id="besar-teks"></p><button type="button" class="tombol putih kecil" id="besar-mundur">Sebelumnya</button><button type="button" class="tombol putih kecil" id="besar-maju">Berikutnya</button><button type="button" class="tombol kuning kecil" id="besar-tutup">Tutup</button></div>
+</dialog>
+
+<footer class="pita kaki">
+  <div class="isi">
+    <img src="img/logo.svg" alt="Jes Gujes: Tracks &amp; Tides" width="310" height="75">
+    <p>Jes Gujes itu game indie. Game ini tidak terafiliasi dengan PT Kereta Api Indonesia, maskapai, atau pabrikan yang nama dan livery-nya ada di model kendaraan.</p>
+    <details>
+      <summary>Kredit model 3D dan suara</summary>
+      <p>Makasih buat semua pembuat model ini. Sebagian modelnya kami ubah supaya cocok di game.</p>
+      <ul id="kredit"></ul>
+      <p>Horn CC 206: "Bunyi khas semboyan 35 klakson CC 206" oleh M. Nabil Abdurrahim, domain publik, <a href="https://commons.wikimedia.org/wiki/File:KAS35-CC206.ogg">Wikimedia Commons</a>. Font: Rubik, lisensi OFL. Dibuat pakai Godot Engine.</p>
+    </details>
+  </div>
+</footer>
+
+<script src="kredit.js"></script>
+<script src="inggris.js"></script>
+<script src="situs.js"></script>
+</body>
+</html>
