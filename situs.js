@@ -1,5 +1,5 @@
-// Isi RILIS dengan "pemilik/repo" yang publik di GitHub dan punya Releases. Tautan dan
-// jumlah download-nya dibaca dari sana: GitHub yang menghitung tiap kali filenya diambil.
+// Isi RILIS dengan "pemilik/repo" yang publik di GitHub dan punya Releases. Tombolnya ke sana,
+// dan GitHub yang menghitung tiap kali filenya diambil.
 // Nama filenya harus tetap sama di tiap versi, karena tombolnya langsung ke file itu.
 const RILIS = "sultanjulyan/JesGujes-Download";
 // Pilihan lain: tautan langsung ke hosting lain. Jumlah download-nya tidak bisa ditampilkan.
@@ -559,33 +559,16 @@ function gambarUnduh() {
   }
 }
 lukis(gambarUnduh);
-// GitHub membatasi 60 permintaan per jam untuk satu alamat internet, dan satu alamat bisa
-// dipakai banyak orang. Jadi jumlahnya disimpan 10 menit di browser, dan tombolnya tidak
-// bergantung padanya. Kalau ditolak, jumlah terakhir yang tersimpan tetap dipakai.
-function simpananJumlah() {
-  try { return JSON.parse(localStorage.getItem("unduhan")); } catch { return null; }
-}
-function pakaiJumlah(baru) {
-  for (const k in jumlah) jumlah[k] = Number(baru[k]) || 0;
-  gambarUnduh();
-}
-if (RILIS) {
-  const lama = simpananJumlah();
-  if (lama) pakaiJumlah(lama);
-  if (!lama || Date.now() - lama.saat > 600000) fetch(`https://api.github.com/repos/${RILIS}/releases?per_page=100`)
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(rilis => {
-      // Jumlah dari semua versi.
-      const baru = { mac: 0, windows: 0, saat: Date.now() };
-      for (const { assets } of rilis) for (const f of assets) {
-        const k = /mac|\.dmg$/i.test(f.name) ? "mac" : /win/i.test(f.name) ? "windows" : "";
-        if (k) baru[k] += f.download_count;
-      }
-      pakaiJumlah(baru);
-      try { localStorage.setItem("unduhan", JSON.stringify(baru)); } catch {}
-    })
-    .catch(() => {});
-}
+// unduhan.json ditulis tiap jam oleh tugas otomatis di repo RILIS (rilis/jumlah-download.yml),
+// jadi hanya ada di halaman yang online. API GitHub tidak dipanggil dari sini karena dibatasi
+// 60 permintaan per jam untuk satu alamat internet, dan satu alamat bisa dipakai banyak orang.
+if (RILIS) fetch("unduhan.json")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(baru => {
+    for (const k in jumlah) jumlah[k] = Number(baru[k]) || 0;
+    gambarUnduh();
+  })
+  .catch(() => {});
 
 // --- Kredit ------------------------------------------------------------------
 lukis(() => $("kredit").replaceChildren(...KREDIT.map(([judul, url, oleh, lisensi, lisensiUrl]) => {
