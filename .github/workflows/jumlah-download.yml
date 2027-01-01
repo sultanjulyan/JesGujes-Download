@@ -1,11 +1,11 @@
-# Mencatat jumlah download ke unduhan.json di halaman web, tiap jam.
+# Mencatat jumlah download ke unduhan.json di halaman web, tiap 10 menit.
 # Halaman web membaca file itu, karena API GitHub membatasi 60 permintaan per jam
 # untuk satu alamat internet. Salinan aslinya di repo game: rilis/jumlah-download.yml.
 name: Jumlah download
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "7-57/10 * * * *"
   workflow_dispatch:
 
 permissions:
