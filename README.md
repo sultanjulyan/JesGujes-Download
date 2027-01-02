@@ -3,7 +3,7 @@
 Game simulasi transportasi 3D di pulau tropis. Pasang rel, rakit kereta, lalu atur bus, truk, kapal, dan pesawatnya.
 Repo ini cuma buat download gamenya, kode sumbernya tidak ada di sini.
 
-**[Download versi terbaru](../../releases/latest)** · [Lihat web-nya](https://sultanjulyan.github.io/JesGujes-Download/)
+**[Download versi terbaru](../../releases/latest)** · [Lihat web-nya](https://jesgujes.diskusiin.com/)
 
 | | Minimum |
 | --- | --- |
@@ -33,7 +33,7 @@ Pembuat model 3D dan lisensinya ada di menu **Kredit** di dalam game.
 A 3D transport simulation game set on tropical islands. Lay track, build your trains, then run buses, trucks, ships and planes.
 This repo only hosts the downloads. The source code is not here.
 
-**[Download the latest version](../../releases/latest)** · [Visit the website](https://sultanjulyan.github.io/JesGujes-Download/)
+**[Download the latest version](../../releases/latest)** · [Visit the website](https://jesgujes.diskusiin.com/)
 
 Minimum: Windows 10 64-bit, or macOS 13 (Apple Silicon) / macOS 12 (Intel), a GPU with Vulkan 1.0 (or OpenGL 3.3 from
 the settings), 8 GB RAM, 500 MB storage. These specs are estimates.
